@@ -1,172 +1,754 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<!-- === 1. BROWSER TAB TITLE === -->
-		<title>Suvam Tripathy</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suvam Tripathy</title>
 
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+  <!-- Fonts: Cormorant (Light 300 Italic for display) + Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-		<!-- === 2. FONTS: PASTE GOOGLE FONTS <link> HERE === -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,300&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <style>
+    :root {
+      --bg-deep: #06080f;
+      --bg-card: rgba(15, 20, 34, 0.55);
+      --bg-card-hover: rgba(22, 29, 48, 0.72);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(226, 184, 114, 0.35);
+      --text-main: #e8ecf5;
+      --text-muted: #98a3b8;
+      --accent-gold: #e2b872;
+      --accent-blue: #7aa2f7;
+    }
 
-		<!-- === 3. APPLY YOUR FONT & CUSTOM CSS OVERRIDES HERE === -->
-		<style>
-			body, input, select, textarea, h1, h2, h3, h4, h5, h6 {
-				font-family: 'Cormorant', serif !important;
-				font-weight: 300 !important;
-				font-style: italic !important;
-			}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-			h1, h2, h3, h4, h5, h6 {
-				text-transform: none !important;
-				letter-spacing: 0.06rem !important;
-			}
-		</style>
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+    }
 
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+    body {
+      overflow-x: hidden;
+      line-height: 1.7;
+      position: relative;
+    }
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+    /* Interactive Constellation Canvas */
+    #constellation {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(ellipse at 20% 10%, #10182e 0%, #06080f 65%);
+    }
 
-				<!-- === 4. HOMEPAGE HEADER (Center screen) === -->
-					<header id="header">
-						<!-- TOP CIRCLE ICON: Change "fa-gem" to any FontAwesome icon (e.g., fa-star, fa-atom, fa-satellite-dish) -->
-						<div class="logo">
-							<span class="icon fa-gem"></span>
-						</div>
+    /* Typography */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+    }
 
-						<!-- NAME & TAGLINE -->
-						<div class="content">
-							<div class="inner">
-								<h1>Suvam Tripathy</h1>
-								<!-- Uncomment the <p> below to add a subtitle / affiliation -->
-								<!-- <p>PhD Scholar in Physics &bull; IIT Madras</p> -->
-							</div>
-						</div>
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
 
-						<!-- === 5. NAVIGATION BUTTONS ===
-							 To add/rename a tab:
-							 1. Change href="#tabname" and the button text here.
-							 2. Make sure there is a matching <article id="tabname"> in the Main section below. -->
-						<nav>
-							<ul>
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="#work">Work</a></li>
-								<li><a href="#about">About</a></li>
-								<li><a href="#contact">Contact</a></li>
-								<!-- Example of adding a 5th tab: -->
-								<!-- <li><a href="#cv">CV</a></li> -->
-							</ul>
-						</nav>
-					</header>
+    a:hover {
+      color: #f6d89c;
+    }
 
-				<!-- === 6. POP-UP SECTIONS (Each <article> matches one nav button above) === -->
-					<div id="main">
+    /* Floating Glass Navbar */
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(10, 14, 24, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
 
-						<!-- SECTION 1: Matches href="#intro" -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<!-- SECTION IMAGE: Put your image in the images/ folder and update the filename below (or delete this line for no image) -->
-								<span class="image main"><img src="images/pic01.jpg" alt="" /></span>
-								<!-- SECTION TEXT: Add or remove <p> paragraphs as needed -->
-								<p>Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper, amet egestas mauris. Ut magna finibus nisi nec lacinia. Nam maximus erat id euismod egestas. By the way, check out my <a href="#work">awesome work</a>.</p>
-								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dapibus rutrum facilisis.</p>
-							</article>
+    nav a {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
 
-						<!-- SECTION 2: Matches href="#work" -->
-							<article id="work">
-								<h2 class="major">Work</h2>
-								<!-- SECTION IMAGE: Replace images/pic02.jpg -->
-								<span class="image main"><img src="images/pic02.jpg" alt="" /></span>
-								<!-- SECTION TEXT: Great place for Research, Projects, or Publications -->
-								<p>Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat.</p>
-								<!-- TIP: To add a CV download button anywhere, drop cv.pdf in assets/ and uncomment below: -->
-								<!-- <a href="assets/cv.pdf" class="button primary icon solid fa-download" target="_blank">Download CV (PDF)</a> -->
-							</article>
+    nav a:hover, nav a.active {
+      color: var(--text-main);
+    }
 
-						<!-- SECTION 3: Matches href="#about" -->
-							<article id="about">
-								<h2 class="major">About</h2>
-								<!-- SECTION IMAGE: Replace images/pic03.jpg -->
-								<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
-								<!-- SECTION TEXT -->
-								<p>Lorem ipsum dolor sit amet, consectetur et adipiscing elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac.</p>
-							</article>
+    /* Layout Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
 
-						<!-- SECTION 4: Matches href="#contact" -->
-							<article id="contact">
-								<h2 class="major">Contact</h2>
-								<!-- NOTE: GitHub Pages is static, so this form won't send emails unless you hook it up to Formspree (action="https://formspree.io/f/your-id").
-									 If you don't want a form, delete everything from <form> to </form> and just list your email address in a <p> tag. -->
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="email" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
+    section {
+      padding-top: 6.5rem;
+    }
 
-								<!-- === 7. SOCIAL ICONS: Replace "#" with your actual profile URLs (delete any <li> you don't use) === -->
-								<ul class="icons">
-									<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="https://github.com/SuvamT0071" class="icon brands fa-github" target="_blank"><span class="label">GitHub</span></a></li>
-								</ul>
-							</article>
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 4rem;
+    }
 
-						<!-- === OPTIONAL: TO ADD A NEW SECTION, COPY ONE <article> BLOCK ABOVE AND GIVE IT A NEW id="..." === -->
+    .hero-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
 
-						<!-- === HIDDEN DEMO SECTION (Safe to delete whenever you want) === -->
-							<article id="elements">
-								<h2 class="major">Elements</h2>
-								<!-- (Template style examples live here—invisible unless linked in <nav>) -->
-							</article>
+    .hero h1 {
+      font-size: clamp(3.4rem, 8vw, 5.8rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(180deg, #ffffff 0%, #c6d0e6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-					</div>
+    .hero-bio {
+      max-width: 640px;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 2.2rem;
+    }
 
-				<!-- === 8. FOOTER === -->
-					<footer id="footer">
-						<p class="copyright">&copy; Suvam Tripathy. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
 
-			</div>
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
 
-		<!-- === 9. BACKGROUND IMAGE ===
-			 To change the full-screen background photo, simply replace the file "images/bg.jpg" with your own image (keep the exact filename "bg.jpg"). -->
-			<div id="bg"></div>
+    .btn-primary {
+      background: rgba(226, 184, 114, 0.14);
+      border: 1px solid var(--border-glow);
+      color: var(--accent-gold);
+    }
 
-		<!-- === DO NOT EDIT BELOW THIS LINE (Required for pop-ups & animations) === -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    .btn-primary:hover {
+      background: rgba(226, 184, 114, 0.24);
+      transform: translateY(-2px);
+      color: #fff;
+    }
 
-	</body>
+    .btn-ghost {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 2.2rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3rem);
+      color: #fff;
+    }
+
+    .section-header span {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Glass Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(122, 162, 247, 0.1);
+      border: 1px solid rgba(122, 162, 247, 0.22);
+      color: #b7ccff;
+    }
+
+    /* Timeline (Teaching & Experience) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      border-left: 1px solid var(--border-glass);
+      padding-left: 1.6rem;
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 1.65rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+
+    /* Annual Review Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(226, 184, 114, 0.15);
+      border-color: var(--border-glow);
+      color: var(--accent-gold);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer & Contact */
+    .contact-box {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.4rem;
+      margin-top: 1.6rem;
+      font-size: 1.35rem;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-glass);
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        width: 92%;
+        justify-content: space-around;
+        gap: 0.5rem;
+        padding: 0.55rem 0.9rem;
+      }
+      nav a {
+        font-size: 0.7rem;
+      }
+      .section-header {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Starfield Background -->
+  <canvas id="constellation"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#experience">Teaching</a>
+    <a href="#writing">Writing</a>
+    <a href="#year-review">2026</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+
+    <!-- === 1. HERO / INTRO === -->
+    <section class="hero" id="top">
+      <div class="hero-tag">Observational Radio Astronomy &bull; 21-cm Cosmology</div>
+      <h1>Suvam Tripathy</h1>
+      <p class="hero-bio">
+        Physics PhD scholar at the Centre for Strings, Gravitation and Cosmology (CSGC), IIT Madras.
+        I study the post-EoR Universe using low-frequency radio interferometry, build custom calibration
+        and RFI mitigation pipelines, and write poetry &amp; essays between late-night cluster runs.
+      </p>
+      <div class="hero-actions">
+        <!-- Drop your cv.pdf in assets/ folder -->
+        <a href="assets/cv.pdf" class="btn btn-primary" target="_blank">
+          <i class="fa-solid fa-file-arrow-down"></i> Download CV
+        </a>
+        <a href="https://github.com/SuvamT0071" class="btn btn-ghost" target="_blank">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="#year-review" class="btn btn-ghost">
+          <i class="fa-regular fa-compass"></i> 2026 in Review
+        </a>
+      </div>
+    </section>
+
+    <!-- === 2. RESEARCH & WORKS === -->
+    <section id="work" class="reveal">
+      <div class="section-header">
+        <h2>Research &amp; Works</h2>
+        <span>Cosmology &bull; Software &bull; Pipelines</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-meta">uGMRT Band 3 &bull; ELAIS-N1</div>
+          <h3>Deep 391.5 MHz Continuum &amp; 21-cm Cosmology</h3>
+          <p>
+            Multi-night uGMRT observations of the ELAIS-N1 field: direction-dependent peeling calibration,
+            4,935-source deep PyBDSF cataloguing, foreground modeling, and visibility power spectrum estimation.
+          </p>
+          <div class="tags">
+            <span class="tag">uGMRT</span>
+            <span class="tag">WSClean</span>
+            <span class="tag">CASA</span>
+            <span class="tag">Crystalball</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">Open-Source Software</div>
+          <h3>MAGMA &amp; radioastro</h3>
+          <p>
+            Developing <strong>MAGMA</strong>, a Cython-compiled iterative MAD-based RFI flagging pipeline for
+            radio interferometric data, alongside <strong>radioastro</strong> for catalog cross-matching,
+            primary beam correction, and power spectra.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Cython</span>
+            <span class="tag">HPC / SLURM</span>
+          </div>
+          <p style="margin-top: 1rem;">
+            <a href="https://github.com/SuvamT0071/radioastro" target="_blank">Explore on GitHub &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === 3. TEACHING & EXPERIENCE === -->
+    <section id="experience" class="reveal">
+      <div class="section-header">
+        <h2>Teaching &amp; Experience</h2>
+        <span>Academic Journey</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item card">
+          <div class="card-meta">IIT Madras &bull; 2025 – Present</div>
+          <h3>Teaching Assistant — Physics Laboratory (EP3291)</h3>
+          <p>
+            Mentoring undergraduate students in experimental physics, designing conceptual examination problems,
+            and evaluating astronomy &amp; astrophysics coursework.
+          </p>
+        </div>
+
+        <div class="timeline-item card">
+          <div class="card-meta">IIT Indore &bull; Summer 2024</div>
+          <h3>IAS Summer Research Fellow</h3>
+          <p>
+            Investigated machine learning approaches for foreground removal in 21-cm cosmology and built
+            the open-source <code>HImarkov</code> repository.
+          </p>
+        </div>
+
+        <div class="timeline-item card">
+          <div class="card-meta">IAstro, Lisbon &bull; Summer 2023</div>
+          <h3>Research Intern</h3>
+          <p>
+            Developed Python routines to artificially redshift local Type Ia supernova host galaxies and
+            analyze their spatial power spectra.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === 4. BLOGS & WRITING === -->
+    <section id="writing" class="reveal">
+      <div class="section-header">
+        <h2>Blogs &amp; Writing</h2>
+        <span>Science Communication &bull; Poetry</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Edit href="#" with your actual blog/Medium/Substack/PDF links -->
+        <div class="card">
+          <div class="card-meta">Science Essay</div>
+          <h3>Peeking into the Early Universe using Hydrogen</h3>
+          <p>
+            A non-technical walkthrough of how the faint 21-cm radio whisper from neutral hydrogen lets us
+            map cosmic structure billions of years ago.
+          </p>
+          <p style="margin-top: 1rem;">
+            <a href="#">Read Essay &rarr;</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">Poetry &amp; Fiction &bull; In Progress</div>
+          <h3>Perspective Stories &amp; Doctoral Poems</h3>
+          <p>
+            A collection of perspective-based fictional pieces and verse chronicling late nights,
+            quiet cities, loss, and the surreal rhythm of a physics PhD.
+          </p>
+          <p style="margin-top: 1rem;">
+            <a href="#">Read Selected Pieces &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === 5. WHAT I DID THIS YEAR (ANNUAL REVIEW) === -->
+    <section id="year-review" class="reveal">
+      <div class="section-header">
+        <h2>2026 in Review</h2>
+        <span>Personal Log &bull; Films &bull; Places</span>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="places">Places &amp; Travel</button>
+        <button class="tab-btn" data-tab="movies">Movies &amp; Shows</button>
+        <button class="tab-btn" data-tab="life">Off the Clock</button>
+      </div>
+
+      <!-- TAB 1: PLACES -->
+      <div class="tab-panel grid-3 active" id="tab-places">
+        <div class="card">
+          <div class="card-meta">May 2026</div>
+          <h3>Kodaikanal</h3>
+          <p>Mountain sunsets, cool air, and a much-needed reset away from the Chennai heat and terminal windows.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">March 2026</div>
+          <h3>Mumbai (TIFR Colaba)</h3>
+          <p>Attended the SKA India 21-cm Cosmology School &amp; Workshop by the Arabian Sea.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">July 2026</div>
+          <h3>Bhubaneswar</h3>
+          <p>Homecoming, family celebrations, local coffee roasteries, and catching up with the parrot.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: MOVIES -->
+      <div class="tab-panel grid-3" id="tab-movies">
+        <div class="card">
+          <div class="card-meta">Cinema &bull; 2026</div>
+          <h3>The Odyssey</h3>
+          <p>Christopher Nolan's epic on the big screen—pure scale and atmosphere.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Standout</div>
+          <h3>The Fantastic Four: First Steps</h3>
+          <p>Appreciated jumping straight into the characters without another dragged-out origin story.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Add Your Next Watch</div>
+          <h3>Favorite Rewatch / Rating</h3>
+          <p>Swap this card with your top film or series of the season, plus a one-line verdict.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: OFF THE CLOCK -->
+      <div class="tab-panel grid-3" id="tab-life">
+        <div class="card">
+          <div class="card-meta">Astrophotography</div>
+          <h3>Night Skies &amp; Stacking</h3>
+          <p>Capturing the Milky Way and Lagoon Nebula region from campus grounds, stacked in Sequator and Siril.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Routine</div>
+          <h3>Laps &amp; Black Coffee</h3>
+          <p>Swimming laps at the IITM pools, interval runs, and way too many late-night drip coffees.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Learning</div>
+          <h3>General Relativity &amp; Ukulele</h3>
+          <p>Working through Hobson's GR during the break and picking up Western songs on the ukulele.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === 6. CONTACT === -->
+    <section id="contact" class="reveal">
+      <div class="card contact-box">
+        <div class="card-meta">Get in Touch</div>
+        <h2 style="font-size: 2.6rem; margin-bottom: 0.75rem;">Let's Connect</h2>
+        <p style="max-width: 520px; margin: 0 auto; color: var(--text-muted); font-weight: 300;">
+          Always open to conversations about radio interferometry, 21-cm cosmology, scientific computing,
+          or a good book/film recommendation.
+        </p>
+        <div class="social-links">
+          <!-- Replace with your real email and profile links -->
+          <a href="mailto:your.email@example.com" title="Email"><i class="fa-regular fa-envelope"></i></a>
+          <a href="https://github.com/SuvamT0071" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" target="_blank" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+          <a href="#" target="_blank" title="ORCID"><i class="fa-brands fa-orcid"></i></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Suvam Tripathy &bull; Built with HTML, CSS &amp; Starlight
+  </footer>
+
+  <!-- Scripts: Constellation Canvas + Tabs + Scroll Reveal -->
+  <script>
+    // 1. Annual Review Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // 2. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Interactive Constellation Particle Background
+    const canvas = document.getElementById('constellation');
+    const ctx = canvas.getContext('2d');
+    let width, height, stars = [];
+    const mouse = { x: null, y: null };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(Math.floor((width * height) / 14000), 110);
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.4 + 0.4
+      }));
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+    resize();
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.x < 0 || s.x > width) s.vx *= -1;
+        if (s.y < 0 || s.y > height) s.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(232, 236, 245, 0.65)';
+        ctx.fill();
+
+        // Connect nearby stars
+        for (let j = i + 1; j < stars.length; j++) {
+          const s2 = stars[j];
+          const dist = Math.hypot(s.x - s2.x, s.y - s2.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s2.x, s2.y);
+            ctx.strokeStyle = `rgba(226, 184, 114, ${(1 - dist / 120) * 0.16})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+
+        // Subtle mouse tether
+        if (mouse.x !== null) {
+          const mDist = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+          if (mDist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(122, 162, 247, ${(1 - mDist / 140) * 0.28})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
 </html>
